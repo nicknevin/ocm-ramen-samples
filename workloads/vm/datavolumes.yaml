@@ -18,7 +18,7 @@ spec:
     resources:
       requests:
         storage: 35Gi
-    storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+    storageClassName: rook-ceph-block
 ---
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataVolume
@@ -37,4 +37,4 @@ spec:
     resources:
       requests:
         storage: 20Gi
-    storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+    storageClassName: rook-ceph-block
