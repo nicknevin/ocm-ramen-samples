@@ -5,6 +5,7 @@ metadata:
   namespace: test
   labels:
     appname: busybox
+    user: nnevin
 spec:
   accessModes:
   - ReadWriteOnce
