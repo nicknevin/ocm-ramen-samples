@@ -2,17 +2,49 @@
 apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
-  name: test-rhel9
+  name: test-vm
   namespace: test
   labels:
-    app: test-vm
-    drprotection: "true"
+    appname: test-vm
 spec:
   runStrategy: Always
+  dataVolumeTemplates:
+    - metadata:
+        name: rootdisk
+        namespace: test
+        labels:
+          drprotection: "true"
+      spec:
+        source:
+          pvc:
+            name: cirros-ceph
+            namespace: cdi
+        storage:
+          storageClassName: rook-ceph-block-virt
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 4Gi
+    - metadata:
+        name: datadisk
+        namespace: test
+        labels:
+          drprotection: "true"
+      spec:
+        source:
+          blank: {}
+        storage:
+          storageClassName: rook-ceph-block-virt
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 20Gi
   template:
     metadata:
       labels:
-        kubevirt.io/domain: test-rhel9
+        kubevirt.io/domain: test-vm
         app: test-vm
     spec:
       domain:
@@ -42,10 +74,10 @@ spec:
       volumes:
         - name: rootdisk
           dataVolume:
-            name: test-rhel9-rootdisk
+            name: rootdisk
         - name: datadisk
           dataVolume:
-            name: test-rhel9-datadisk
+            name: datadisk
         - name: cloudinit
           cloudInitNoCloud:
             secretRef:

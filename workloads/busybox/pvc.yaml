@@ -5,6 +5,7 @@ metadata:
   namespace: test
   labels:
     appname: busybox
+    drprotection: "true"
 spec:
   accessModes:
   - ReadWriteOnce
