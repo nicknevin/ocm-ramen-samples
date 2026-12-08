@@ -5,8 +5,9 @@ metadata:
   name: test-rhel9-rootdisk
   namespace: test
   labels:
-    app: test-vm
+    appname: rhel9
     drprotection: "true"
+    user: nnevin
 spec:
   sourceRef:
     kind: DataSource
@@ -18,7 +19,7 @@ spec:
     resources:
       requests:
         storage: 35Gi
-    storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+    storageClassName: powerstore-sc2-group
 ---
 apiVersion: cdi.kubevirt.io/v1beta1
 kind: DataVolume
@@ -26,8 +27,9 @@ metadata:
   name: test-rhel9-datadisk
   namespace: test
   labels:
-    app: test-vm
+    appname: rhel9
     drprotection: "true"
+    user: nnevin
 spec:
   source:
     blank: {}
@@ -37,4 +39,4 @@ spec:
     resources:
       requests:
         storage: 20Gi
-    storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+    storageClassName: powerstore-sc2-group
