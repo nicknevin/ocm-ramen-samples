@@ -5,7 +5,7 @@ metadata:
   name: test-rhel9
   namespace: test
   labels:
-    app: test-vm
+    appname: test-vm
 spec:
   type: NodePort
   selector:

@@ -5,15 +5,17 @@ metadata:
   name: test-rhel9
   namespace: test
   labels:
-    app: test-vm
+    appname: test-vm
     drprotection: "true"
+    user: nnevin
 spec:
   runStrategy: Always
   template:
     metadata:
       labels:
         kubevirt.io/domain: test-rhel9
-        app: test-vm
+        appname: test-vm
+        user: nnevin
     spec:
       domain:
         cpu:
