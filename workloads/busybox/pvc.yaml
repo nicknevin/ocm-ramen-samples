@@ -6,13 +6,15 @@ metadata:
   namespace: test
   labels:
     appname: busybox
+    drprotection: "true"
+    user: nnevin
 spec:
   accessModes:
   - ReadWriteOnce
   resources:
     requests:
       storage: 4Gi
-  storageClassName: powerstore-sc2-group
+  storageClassName: rook-ceph-block
   volumeMode: Filesystem
 ---
 apiVersion: v1
@@ -22,6 +24,8 @@ metadata:
   namespace: test
   labels:
     appname: busybox
+    drprotection: "true"
+    user: nnevin
 spec:
   accessModes:
   - ReadWriteOnce

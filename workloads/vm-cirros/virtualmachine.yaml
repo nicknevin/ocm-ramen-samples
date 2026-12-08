@@ -1,0 +1,90 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: cirros
+  namespace: test
+  labels:
+    appname: cirros
+    user: nnevin
+spec:
+  runStrategy: Always
+  dataVolumeTemplates:
+    - metadata:
+        name: rootdisk
+        namespace: test
+        labels:
+          appname: cirros
+          drprotection: "true"
+          user: nnevin
+      spec:
+        source:
+          pvc:
+            name: cirros-powerstore-sc2-group
+            namespace: cdi
+        storage:
+          storageClassName: powerstore-sc2-group
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 4Gi
+    - metadata:
+        name: datadisk
+        namespace: test
+        labels:
+          appname: cirros
+          drprotection: "true"
+          user: nnevin
+      spec:
+        source:
+          blank: {}
+        storage:
+          storageClassName: rook-ceph-block
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 20Gi
+  template:
+    metadata:
+      labels:
+        kubevirt.io/domain: cirros
+        appname: cirros
+        user: nnevin
+    spec:
+      domain:
+        cpu:
+          cores: 2
+        memory:
+          guest: 8Gi
+        devices:
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+            - name: datadisk
+              disk:
+                bus: virtio
+            - name: cloudinit
+              disk:
+                bus: virtio
+          interfaces:
+            - name: default
+              masquerade: {}
+        machine:
+          type: pc-q35-rhel9.4.0
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: rootdisk
+          dataVolume:
+            name: rootdisk
+        - name: datadisk
+          dataVolume:
+            name: datadisk
+        - name: cloudinit
+          cloudInitNoCloud:
+            secretRef:
+              name: cloudinit-test

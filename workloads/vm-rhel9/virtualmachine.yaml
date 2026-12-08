@@ -2,18 +2,20 @@
 apiVersion: kubevirt.io/v1
 kind: VirtualMachine
 metadata:
-  name: test-rhel9
+  name: rhel9
   namespace: test
   labels:
-    app: test-vm
+    appname: rhel9
     drprotection: "true"
+      user: nnevin
 spec:
   runStrategy: Always
   template:
     metadata:
       labels:
         kubevirt.io/domain: test-rhel9
-        app: test-vm
+        appname: rhel9
+        user: nnevin
     spec:
       domain:
         cpu:
