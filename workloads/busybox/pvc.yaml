@@ -5,11 +5,12 @@ metadata:
   namespace: test
   labels:
     appname: busybox
+    user: nnevin
 spec:
   accessModes:
   - ReadWriteOnce
   resources:
     requests:
       storage: 4Gi
-  storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+  storageClassName: ocs-storagecluster-ceph-rbd
   volumeMode: Filesystem
